@@ -67,7 +67,12 @@ initialize_startr <- function(
       )
     }
 
-    librarian::shelf(packages, lib = NULL)
+    # librarian::shelf() uses non-standard evaluation: if `packages` isn't a
+    # character vector (e.g. the default, `c()`, which is NULL), it falls back
+    # to treating the bare symbol as a package name and tries to install a
+    # package literally called "packages". Only call it with real package names.
+    packages <- as.character(packages)
+    if (length(packages) > 0) librarian::shelf(packages, lib = NULL)
 
     if ('tgamtheme' %in% packages) {
       if (!requireNamespace('tgamtheme', quietly = TRUE)) {

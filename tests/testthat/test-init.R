@@ -33,3 +33,13 @@ test_that('initialize_startr respects a custom repos argument', {
 
   expect_equal(unname(getOption('repos')['CRAN']), 'https://my-organizations-mirror.example.com')
 })
+
+test_that('initialize_startr does not try to install anything when packages is empty', {
+  local_initialize_startr_options()
+  local_mocked_bindings(
+    shelf = function(...) stop('librarian::shelf() should not be called'),
+    .package = 'librarian'
+  )
+
+  expect_no_error(initialize_startr(repos = NULL))
+})
