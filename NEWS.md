@@ -1,3 +1,13 @@
+Version 0.2.1
+====================
+
+- Fixes `initialize_startr()` trying to install a package literally named `"packages"` when called
+  without a `packages` argument. `librarian::shelf()` uses non-standard evaluation, so when
+  `packages` was `NULL` (the default, `c()`) it fell back to treating the bare symbol as a package
+  name. `initialize_startr()` now only calls `librarian::shelf()` when there are packages to
+  install. This was causing test failures on CRAN's r-devel checks, where the attempted install
+  fell through to `BiocManager` and errored on a Bioconductor/R version mismatch.
+
 Version 0.2.0
 ====================
 
